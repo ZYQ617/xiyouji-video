@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="《西游记》名著介绍讲解视频 · AI视频自动化制作全流程作业展示：标题、剧本、分镜、配音、AI配图提示词、转场、剪映脚本与自动化技能包。">
+<title>《西游记》：一场跨越千年的修心之旅 · AI视频制作全流程</title>
+<style>
+:root{
+  --ink:#1c1a17; --ink-soft:#4a4038;
+  --paper:#f7f0df; --paper-2:#efe2c4; --paper-3:#e7d5ae;
+  --cinnabar:#a3271f; --cinnabar-d:#7c1d17;
+  --gold:#c19a2b; --gold-l:#e8cd77;
+  --jade:#376b5c; --line:rgba(126,86,42,.28);
+  --shadow:0 10px 30px rgba(74,48,20,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  color:var(--ink); line-height:1.9; background:#d9c9a8;
+  background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.35),transparent 45%),
+                   radial-gradient(circle at 80% 60%,rgba(160,120,60,.12),transparent 50%);
+}
+/* 宣纸纹理 */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px 80px}
+.paper{background:var(--paper);box-shadow:var(--shadow);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+
+/* 顶部 */
+.hero{position:relative;overflow:hidden;padding:66px 30px 54px;text-align:center;
+  background:linear-gradient(160deg,#1d2433 0%,#3a2a25 55%,#6b3a24 100%);color:#f5e9cf}
+.hero::before{content:"";position:absolute;inset:0;opacity:.16;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cpath d='M0 40 Q20 10 45 35 Q70 5 95 30 Q110 18 120 28' fill='none' stroke='%23e8cd77' stroke-width='2'/%3E%3C/svg%3E");background-size:180px 90px}
+.hero .seal{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;
+  background:var(--cinnabar);color:#fff2d8;font-size:30px;letter-spacing:2px;border-radius:8px;
+  transform:rotate(-4deg);box-shadow:0 6px 18px rgba(0,0,0,.3);margin-bottom:22px;position:relative}
+.hero .seal::after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,235,200,.6);border-radius:4px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.4;letter-spacing:3px;position:relative;text-shadow:0 3px 12px rgba(0,0,0,.4)}
+.hero h1 em{font-style:normal;color:var(--gold-l)}
+.hero .sub{margin-top:14px;font-size:15px;letter-spacing:4px;color:#d9c39a;position:relative}
+.hero .meta{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.hero .meta span{font-size:13px;padding:5px 14px;border:1px solid rgba(232,205,119,.45);border-radius:20px;color:#e9d8b4}
+
+/* 导航 */
+nav{position:sticky;top:0;z-index:20;background:rgba(247,240,223,.96);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:10px 12px}
+nav a{color:var(--ink-soft);text-decoration:none;font-size:14px;padding:6px 14px;border-radius:6px;transition:.2s}
+nav a:hover,nav a.active{background:var(--cinnabar);color:#fff3dd}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--cinnabar));z-index:30;width:0}
+
+/* 通用区块 */
+section{padding:48px 34px;border-bottom:1px dashed var(--line)}
+section:last-child{border-bottom:none}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.sec-num{font-size:13px;color:#fff;background:var(--cinnabar);padding:4px 12px;border-radius:3px;letter-spacing:1px;white-space:nowrap}
+.sec-head h2{font-size:25px;letter-spacing:2px;color:var(--ink)}
+.sec-head .en{font-size:12px;color:#9a8462;letter-spacing:2px;margin-left:auto;text-transform:uppercase}
+.lead{color:var(--ink-soft);margin-bottom:22px;font-size:15px}
+
+/* 剧本 */
+.script-timeline{position:relative;padding-left:28px}
+.script-timeline::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--gold),var(--cinnabar))}
+.beat{position:relative;margin-bottom:22px;padding:16px 20px;background:rgba(255,252,243,.75);border:1px solid var(--line);border-radius:8px;transition:.25s}
+.beat:hover{transform:translateX(4px);box-shadow:var(--shadow)}
+.beat::before{content:"";position:absolute;left:-26px;top:22px;width:12px;height:12px;background:var(--paper);border:3px solid var(--cinnabar);border-radius:50%}
+.beat .t{font-size:12px;color:var(--cinnabar);font-weight:bold;letter-spacing:1px}
+.beat .lab{display:inline-block;font-size:12px;color:#fff;background:var(--jade);padding:2px 10px;border-radius:12px;margin-left:10px}
+.beat p{margin-top:8px;font-size:16px;color:#2d2823}
+.quote{border-left:4px solid var(--gold);background:rgba(232,205,119,.14);padding:16px 20px;margin-top:16px;border-radius:0 8px 8px 0;font-size:15px;color:var(--ink-soft)}
+
+/* 分镜卡片 */
+.story-card{display:grid;grid-template-columns:300px 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:22px;background:rgba(255,253,246,.8);box-shadow:0 4px 14px rgba(90,60,20,.07)}
+.story-card .artbox{background:#14202e;display:flex;align-items:center;justify-content:center;position:relative;min-height:210px}
+.story-card svg{width:100%;height:100%;display:block}
+.story-card .badge{position:absolute;top:12px;left:12px;background:rgba(163,39,31,.92);color:#fff4dd;font-size:12px;padding:3px 10px;border-radius:4px;letter-spacing:1px}
+.story-card .body{padding:20px 22px}
+.story-card h3{font-size:19px;color:var(--cinnabar-d);margin-bottom:6px}
+.story-card .shot{font-size:13px;color:var(--jade);margin-bottom:12px}
+.vo{background:rgba(55,107,92,.09);border-left:3px solid var(--jade);padding:10px 14px;border-radius:0 6px 6px 0;margin-bottom:12px}
+.vo .em{font-size:12px;color:var(--jade);font-weight:bold}
+.vo p{font-size:15.5px;margin-top:3px}
+.prompt-box{margin-top:10px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.prompt-box .ph{display:flex;align-items:center;justify-content:space-between;background:var(--paper-2);padding:7px 12px;font-size:12px;color:#6d5b40;letter-spacing:1px}
+.copy{border:none;background:var(--cinnabar);color:#fff3dd;font-size:11px;padding:3px 10px;border-radius:4px;cursor:pointer;font-family:inherit}
+.copy:hover{background:var(--cinnabar-d)}
+.prompt-box pre{white-space:pre-wrap;word-break:break-word;font-family:"SFMono-Regular",Consolas,"Noto Sans SC",monospace;font-size:12.5px;line-height:1.75;padding:12px 14px;color:#3a342c;background:rgba(255,255,255,.5)}
+.trans{margin-top:12px;font-size:13px;color:#7a5b2e}
+.trans b{color:var(--cinnabar)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--paper-2);color:var(--cinnabar-d);font-weight:normal;white-space:nowrap}
+tr:nth-child(even) td{background:rgba(255,255,255,.35)}
+
+/* 代码 */
+pre.code{background:#1e2430;color:#e6dcc4;border-radius:8px;padding:18px 20px;overflow:auto;font-size:12.5px;line-height:1.7;font-family:"SFMono-Regular",Consolas,monospace;margin-top:14px}
+pre.code .k{color:#e8a86a}pre.code .c{color:#8fa889}
+.note{font-size:13px;color:var(--ink-soft);margin-top:10px}
+.steps{counter-reset:s;list-style:none}
+.steps li{position:relative;padding-left:42px;margin-bottom:12px;color:var(--ink-soft)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;background:var(--gold);color:#2b2318;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold}
+
+/* 技能包 */
+.tree{background:#1e2430;color:#d8c9a8;border-radius:8px;padding:18px 20px;font-family:Consolas,monospace;font-size:13px;line-height:1.9;overflow:auto}
+.file-tag{display:inline-block;background:var(--paper-3);color:var(--ink-soft);font-size:12px;padding:2px 8px;border-radius:3px;margin:2px 4px 2px 0}
+
+/* 页脚 */
+footer{text-align:center;padding:34px 20px;background:linear-gradient(160deg,#2a211d,#1d2433);color:#c9b38c;font-size:13px;letter-spacing:1px}
+footer .seal-sm{display:inline-block;background:var(--cinnabar);color:#fff0d4;padding:3px 9px;border-radius:3px;margin-bottom:10px}
+@media(max-width:760px){
+  .story-card{grid-template-columns:1fr}
+  .story-card .artbox{min-height:180px}
+  section{padding:36px 20px}
+  .sec-head .en{display:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrap paper">
+
+<header class="hero">
+  <div class="seal">西游</div>
+  <h1>《西游记》：一场跨越千年的<em>修心之旅</em></h1>
+  <div class="sub">名著介绍 · AI 视频自动化制作全流程</div>
+  <div class="meta">
+    <span>⏱ 片长 40 秒</span><span>▣ 16:9 横版</span><span>◈ 6 个分镜</span><span>✦ 中国神话风</span>
+  </div>
+</header>
+
+<nav id="nav">
+  <a href="#script">① 剧本创作</a>
+  <a href="#storyboard">② 分镜与配图</a>
+  <a href="#voice">③ 配音文案</a>
+  <a href="#video">④ 视频合成方案</a>
+  <a href="#transition">⑤ 转场特效</a>
+  <a href="#skill">⑥ 自动化技能包</a>
+  <a href="#code">⑦ 剪映脚本</a>
+</nav>
+
+<!-- ① 剧本 -->
+<section id="script">
+  <div class="sec-head"><span class="sec-num">STEP 01</span><h2>剧本与标题创作</h2><span class="en">Script &amp; Title</span></div>
+  <p class="lead">标题以「千年」与「修心」制造时空张力，用 40 秒完成「钩子 → 叙事 → 人物 → 寓意 → 升华」的完整闭环，配音约 200 字，语速约 5 字/秒。</p>
+
+  <div class="quote"><b>备选标题：</b>①《西游记》：一根金箍棒，打碎多少人心中的妖魔　② 读完《西游记》才懂：取经路，其实是自己的心路　③ 四百年了，我们为什么还在重读《西游记》</div>
+
+  <div class="script-timeline">
+    <div class="beat"><span class="t">00:00 – 00:06</span><span class="lab">开场白</span>
+      <p>一盏茶的时间，我们聊聊那本写了四百年的奇书——《西游记》。</p></div>
+    <div class="beat"><span class="t">00:06 – 00:14</span><span class="lab">核心剧情</span>
+      <p>东土大唐，唐僧奉旨西行，一路收悟空、降八戒、度沙僧，师徒四人闯过九九八十一难，只为求得真经。</p></div>
+    <div class="beat"><span class="t">00:14 – 00:21</span><span class="lab">人物·悟空</span>
+      <p>孙悟空，是那根打不弯的棍，也是一颗不安分的心。</p></div>
+    <div class="beat"><span class="t">00:21 – 00:28</span><span class="lab">人物·唐僧</span>
+      <p>唐僧，肉眼凡胎，却守着最坚定的方向。一个能上天入地，一个只会念经，偏偏就是这对组合，走完了十万八千里。</p></div>
+    <div class="beat"><span class="t">00:28 – 00:35</span><span class="lab">深层寓意</span>
+      <p>其实，妖魔不在山里，而在人心。取经路，就是一个人与自己的贪、嗔、痴，一路和解的过程。</p></div>
+    <div class="beat"><span class="t">00:35 – 00:40</span><span class="lab">结尾升华</span>
+      <p>愿你我，都能修得自己的真经。</p></div>
+  </div>
+</section>
+
+<!-- ② 分镜 -->
+<section id="storyboard">
+  <div class="sec-head"><span class="sec-num">STEP 02</span><h2>分镜 · AI配图提示词</h2><span class="en">Storyboard &amp; Prompts</span></div>
+  <div class="quote"><b>风格锚（全片统一）：</b>中国神话风；朱砂红 + 鎏金 + 晨雾青金调；柔和侧逆光；电影宽幅 16:9；稳定器级平滑运镜。所有镜头 Prompt 均携带此锚，保证画面一致性。</div>
+
+  <!-- 镜1 -->
+  <article class="story-card">
+    <div class="artbox"><span class="badge">镜 01 · 0-6s</span>
+      <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16233a"/><stop offset="1" stop-color="#c8a15e"/></linearGradient></defs>
+        <rect width="420" height="260" fill="url(#g1)"/>
+        <circle cx="322" cy="66" r="44" fill="#f6e3b0" opacity=".92"/>
+        <path d="M0 198 L70 128 L132 184 L202 108 L272 178 L342 122 L420 192 L420 260 L0 260Z" fill="#1b293b" opacity=".85"/>
+        <path d="M0 232 L92 176 L162 222 L242 158 L322 226 L420 180 L420 260 L0 260Z" fill="#121b27"/>
+        <path d="M152 172 L210 158 L210 206 L152 216Z" fill="#e8d9b5"/>
+        <path d="M210 158 L268 172 L268 216 L210 206Z" fill="#f5e9c8"/>
+        <path d="M210 158 L210 206" stroke="#a3271f" stroke-width="3"/>
+        <path d="M210 150 L210 96" stroke="#e8cd77" stroke-width="2" opacity=".8"/>
+        <path d="M196 104 L210 84 L224 104" fill="none" stroke="#e8cd77" stroke-width="2" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="body">
+      <h3>开篇 · 千年奇书</h3>
+      <div class="shot">大全景 · 仰拍 · 缓慢推近</div>
+      <div class="vo"><span class="em">旁白语气：深沉、引入</span><p>一盏茶的时间，我们聊聊那本写了四百年的奇书——《西游记》。</p></div>
+      <div class="prompt-box"><div class="ph"><span>中文 Prompt · SeeDream / MiniMax</span><button class="copy">复制</button></div>
+        <pre>中国神话风，朱砂红与鎏金配色，晨雾青金调，电影宽幅；云雾缭绕的仙山之巅，一页泛黄古籍在风中缓缓翻开，书页间透出金色毫光，远处瀑布如练；柔和侧逆光，主体偏左、右侧留白，稳定器级平滑。</pre></div>
+      <div class="prompt-box"><div class="ph"><span>English Prompt</span><button class="copy">复制</button></div>
+        <pre>Chinese mythology style, cinnabar red and gilded gold palette, misty celadon tones, cinematic wide; an ancient book slowly unfolds on a misty immortal mountain peak, golden light glowing between pages, a waterfall in the distance; soft side backlight, subject on left with right negative space, gimbal-smooth.</pre></div>
+      <div class="trans"><b>转场：</b>书页金光扩散 → 光晕溶解进入下一镜</div>
+    </div>
+  </article>
+
+  <!-- 镜2 -->
+  <article class="story-card">
+    <div class="artbox"><span class="badge">镜 02 · 6-14s</span>
+      <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a30"/><stop offset=".6" stop-color="#b0673c"/><stop offset="1" stop-color="#e2b06a"/></linearGradient></defs>
+        <rect width="420" height="260" fill="url(#g2)"/>
+        <circle cx="300" cy="112" r="52" fill="#f3d79a" opacity=".95"/>
+        <path d="M0 170 L60 120 L120 162 L190 105 L250 155 L320 112 L420 170 L420 260 L0 260Z" fill="#5c3b32" opacity=".8"/>
+        <path d="M0 214 L80 168 L150 210 L230 160 L310 214 L420 172 L420 260 L0 260Z" fill="#2f211f"/>
+        <path d="M0 244 Q210 214 420 246 L420 260 L0 260Z" fill="#1d1514"/>
+        <!-- 白马+唐僧 -->
+        <g fill="#140e0d"><path d="M132 202 q10-16 24-12 l16-10 6 8 12 2 8 12-6 4-4-8-20 2-8 12-6-2 2-12z"/><circle cx="176" cy="180" r="9"/><rect x="146" y="176" width="16" height="26" rx="3"/></g>
+        <!-- 悟空 -->
+        <g fill="#17100e"><circle cx="232" cy="180" r="9"/><rect x="226" y="188" width="12" height="30" rx="4"/><path d="M240 190 L276 176" stroke="#17100e" stroke-width="4"/></g>
+        <!-- 八戒 -->
+        <g fill="#17100e"><circle cx="288" cy="192" r="10"/><rect x="281" y="201" width="14" height="26" rx="4"/><path d="M292 205 L322 192" stroke="#17100e" stroke-width="4"/></g>
+        <!-- 沙僧 -->
+        <g fill="#17100e"><circle cx="344" cy="196" r="9"/><rect x="338" y="204" width="12" height="24" rx="4"/></g>
+      </svg>
+    </div>
+    <div class="body">
+      <h3>取经 · 西行之路</h3>
+      <div class="shot">全景转中景 · 平视 · 横摇跟拍</div>
+      <div class="vo"><span class="em">旁白语气：沉稳、叙事</span><p>东土大唐，唐僧奉旨西行，一路收悟空、降八戒、度沙僧，师徒四人闯过九九八十一难，只为求得真经。</p></div>
+      <div class="prompt-box"><div class="ph"><span>中文 Prompt</span><button class="copy">复制</button></div>
+        <pre>中国神话风，朱砂红与鎏金配色，晨雾青金调，电影宽幅；黄昏山道上师徒四人西行的背影，唐僧骑白马，孙悟空在前探路，猪八戒肩扛九齿钉耙，沙僧挑担，远山层叠；柔和侧逆光，留白给字幕，稳定器级平滑横摇。</pre></div>
+      <div class="prompt-box"><div class="ph"><span>English Prompt</span><button class="copy">复制</button></div>
+        <pre>Chinese mythology style, cinnabar red and gilded gold, misty celadon, cinematic wide; silhouettes of four pilgrims traveling west at dusk on a mountain path, Tang Sanzang on a white horse, Sun Wukong scouting ahead, layered distant mountains; soft side backlight, negative space for subtitles, gimbal-smooth pan.</pre></div>
+      <div class="trans"><b>转场：</b>运动匹配 → 快切（跟拍接固定）</div>
+    </div>
+  </article>
+
+  <!-- 镜3 -->
+  <article class="story-card">
+    <div class="artbox"><span class="badge">镜 03 · 14-21s</span>
+      <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+        <defs><radialGradient id="g3"><stop offset="0" stop-color="#b04732"/><stop offset="1" stop-color="#2a1518"/></radialGradient></defs>
+        <rect width="420" height="260" fill="url(#g3)"/>
+        <circle cx="210" cy="128" r="98" fill="none" stroke="#e8cd77" stroke-width="2" opacity=".35"/>
+        <g fill="#1c1110"><path d="M150 118 q-26-16-30 8 q18 0 30 14z"/><path d="M270 118 q26-16 30 8 q-18 0-30 14z"/><ellipse cx="210" cy="140" rx="62" ry="70"/><path d="M170 76 q40-26 80 0 l6-16 q-46-22-92 0z"/></g>
+        <path d="M166 70 q44-22 88 0" fill="none" stroke="#e8cd77" stroke-width="6"/>
+        <circle cx="188" cy="132" r="6" fill="#ffd976"/><circle cx="232" cy="132" r="6" fill="#ffd976"/>
+        <path d="M186 132 L190 130 M230 132 L234 130" stroke="#fff3c4" stroke-width="2"/>
+        <rect x="330" y="30" width="7" height="210" rx="3" fill="#d9b24a"/><circle cx="333.5" cy="28" r="9" fill="#e8cd77"/>
+      </svg>
+    </div>
+    <div class="body">
+      <h3>悟空 · 不羁之心</h3>
+      <div class="shot">特写 · 略仰拍 · 缓慢推近</div>
+      <div class="vo"><span class="em">旁白语气：激昂、有力量</span><p>孙悟空，是那根打不弯的棍，也是一颗不安分的心。</p></div>
+      <div class="prompt-box"><div class="ph"><span>中文 Prompt</span><button class="copy">复制</button></div>
+        <pre>中国神话风，朱砂红与鎏金配色，晨雾青金调，电影宽幅；孙悟空面部特写，头戴紫金冠，火眼金睛闪烁金光，金箍棒竖立于身侧，毛发细节清晰；柔和侧逆光，浅景深85mm人像感，稳定器级平滑推近。</pre></div>
+      <div class="prompt-box"><div class="ph"><span>English Prompt</span><button class="copy">复制</button></div>
+        <pre>Chinese mythology style, cinnabar red and gilded gold, misty celadon, cinematic wide; close-up of Sun Wukong's face, purple-gold crown, fiery eyes glowing gold, golden staff upright beside him, detailed fur; soft side backlight, shallow depth of field 85mm portrait, gimbal-smooth push-in.</pre></div>
+      <div class="trans"><b>转场：</b>金箍棒闪光 → 闪白过渡</div>
+    </div>
+  </article>
+
+  <!-- 镜4 -->
+  <article class="story-card">
+    <div class="artbox"><span class="badge">镜 04 · 21-28s</span>
+      <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28364a"/><stop offset=".55" stop-color="#c99a5e"/><stop offset="1" stop-color="#e8c98a"/></linearGradient></defs>
+        <rect width="420" height="260" fill="url(#g4)"/>
+        <circle cx="90" cy="78" r="34" fill="#f6e6bc" opacity=".9"/>
+        <path d="M0 150 L70 96 L130 140 L200 80 L280 146 L350 92 L420 150 L420 260 L0 260Z" fill="#e8e0d0" opacity=".75"/>
+        <path d="M0 190 L80 150 L160 196 L250 140 L330 194 L420 156 L420 260 L0 260Z" fill="#a9a292"/>
+        <path d="M0 226 L100 196 L200 236 L300 190 L420 230 L420 260 L0 260Z" fill="#544c43"/>
+        <!-- 白马 -->
+        <g fill="#201a16"><path d="M168 206 q14-22 34-16 l22-14 8 10 16 4 10 16-8 4-8-10-28 4-10 16-8-2 4-16z"/><circle cx="238" cy="172" r="12"/><rect x="190" y="166" width="20" height="34" rx="4"/><path d="M206 164 q18-32 36-30 l-2 14 q-8-2-14 16z"/></g>
+        <!-- 经幡 -->
+        <path d="M330 60 L330 200" stroke="#6b4a35" stroke-width="3"/>
+        <path d="M330 70 l34 4 -34 10z M330 100 l32 4 -32 10z M330 130 l36 4 -36 10z" fill="#a3271f" opacity=".85"/>
+      </svg>
+    </div>
+    <div class="body">
+      <h3>唐僧 · 坚定方向</h3>
+      <div class="shot">中景 · 平视 · 固定机位</div>
+      <div class="vo"><span class="em">旁白语气：深沉、坚毅</span><p>唐僧，肉眼凡胎，却守着最坚定的方向。一个能上天入地，一个只会念经，偏偏就是这对组合，走完了十万八千里。</p></div>
+      <div class="prompt-box"><div class="ph"><span>中文 Prompt</span><button class="copy">复制</button></div>
+        <pre>中国神话风，朱砂红与鎏金配色，晨雾青金调，电影宽幅；唐僧骑白马的中景，身披锦襕袈裟，神情慈悲坚定，背景是连绵雪山与金色落日，经幡飘动；柔和侧逆光，主体居中对称，稳定器级平滑固定机位。</pre></div>
+      <div class="prompt-box"><div class="ph"><span>English Prompt</span><button class="copy">复制</button></div>
+        <pre>Chinese mythology style, cinnabar red and gilded gold, misty celadon, cinematic wide; medium shot of Tang Sanzang riding a white horse in brocade kasaya, compassionate and resolute, snow mountains and golden sunset behind, prayer flags; soft side backlight, centered symmetrical composition, gimbal-smooth static shot.</pre></div>
+      <div class="trans"><b>转场：</b>叠化（淡入淡出）</div>
+    </div>
+  </article>
+
+  <!-- 镜5 -->
+  <article class="story-card">
+    <div class="artbox"><span class="badge">镜 05 · 28-35s</span>
+      <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#201c33"/><stop offset="1" stop-color="#5a4560"/></linearGradient></defs>
+        <rect width="420" height="260" fill="url(#g5)"/>
+        <ellipse cx="210" cy="128" rx="86" ry="104" fill="none" stroke="#c9a227" stroke-width="6" opacity=".8"/>
+        <ellipse cx="210" cy="128" rx="74" ry="92" fill="#2b2440"/>
+        <path d="M170 150 q-20-30 10-46 q-10-24 18-28 q16-20 34 2 q28 4 18 30 q26 20 4 44 q-42 26-84 -2z" fill="#120f1e" opacity=".9"/>
+        <circle cx="190" cy="112" r="4" fill="#e8cd77"/><circle cx="226" cy="112" r="4" fill="#e8cd77"/>
+        <path d="M0 240 Q80 210 160 240 T320 240 T420 230 L420 260 L0 260Z" fill="#151124" opacity=".8"/>
+        <circle cx="70" cy="70" r="3" fill="#e8cd77" opacity=".7"/><circle cx="356" cy="92" r="3" fill="#e8cd77" opacity=".7"/><circle cx="330" cy="50" r="2" fill="#e8cd77" opacity=".6"/>
+      </svg>
+    </div>
+    <div class="body">
+      <h3>寓意 · 心魔即妖</h3>
+      <div class="shot">近景拉远 · 略俯拍 · 缓慢拉远</div>
+      <div class="vo"><span class="em">旁白语气：深沉、哲思</span><p>其实，妖魔不在山里，而在人心。取经路，就是一个人与自己的贪、嗔、痴，一路和解的过程。</p></div>
+      <div class="prompt-box"><div class="ph"><span>中文 Prompt</span><button class="copy">复制</button></div>
+        <pre>中国神话风，朱砂红与鎏金配色，晨雾青金调，电影宽幅；迷雾中浮现的妖魔虚影，半透明如幻象，一面古镜映出人心倒影，暗金色烟雾缭绕；柔和侧逆光，主体偏右、左侧留白，稳定器级平滑拉远。</pre></div>
+      <div class="prompt-box"><div class="ph"><span>English Prompt</span><button class="copy">复制</button></div>
+        <pre>Chinese mythology style, cinnabar red and gilded gold, misty celadon, cinematic wide; illusory demon phantoms emerging in fog, semi-transparent, an ancient mirror reflecting the human heart, dark golden smoke; soft side backlight, subject on right with left negative space, gimbal-smooth pull-back.</pre></div>
+      <div class="trans"><b>转场：</b>雾气溶解 → 下一镜</div>
+    </div>
+  </article>
+
+  <!-- 镜6 -->
+  <article class="story-card">
+    <div class="artbox"><span class="badge">镜 06 · 35-40s</span>
+      <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+        <defs><radialGradient id="g6"><stop offset="0" stop-color="#f3dca0"/><stop offset=".55" stop-color="#c99a4e"/><stop offset="1" stop-color="#3f3a2a"/></radialGradient></defs>
+        <rect width="420" height="260" fill="url(#g6)"/>
+        <g stroke="#f7e6b6" stroke-width="2" opacity=".5">
+          <path d="M210 120 L210 0 M210 120 L80 0 M210 120 L340 0 M210 120 L0 70 M210 120 L420 70 M210 120 L0 180 M210 120 L420 180"/>
+        </g>
+        <circle cx="210" cy="120" r="50" fill="#fff0c0" opacity=".95"/>
+        <path d="M180 118 L210 110 L210 140 L180 148Z" fill="#8c2b22"/><path d="M210 110 L240 118 L240 148 L210 140Z" fill="#a8382c"/>
+        <path d="M0 220 Q100 190 210 216 T420 208 L420 260 L0 260Z" fill="#2c2a24" opacity=".85"/>
+        <g fill="#1c1a17"><circle cx="150" cy="214" r="7"/><rect x="145" y="220" width="10" height="20" rx="3"/><circle cx="178" cy="210" r="7"/><rect x="173" y="216" width="10" height="24" rx="3"/><circle cx="206" cy="216" r="7"/><rect x="201" y="222" width="10" height="18" rx="3"/><circle cx="234" cy="212" r="7"/><rect x="229" y="218" width="10" height="22" rx="3"/></g>
+      </svg>
+    </div>
+    <div class="body">
+      <h3>升华 · 修得真经</h3>
+      <div class="shot">大全景 · 鸟瞰 · 缓慢升降</div>
+      <div class="vo"><span class="em">旁白语气：温暖、升华</span><p>愿你我，都能修得自己的真经。</p></div>
+      <div class="prompt-box"><div class="ph"><span>中文 Prompt</span><button class="copy">复制</button></div>
+        <pre>中国神话风，朱砂红与鎏金配色，晨雾青金调，电影宽幅；灵山胜境大全景，佛光万丈穿透云层，金色经书悬浮发光，师徒四人剪影缓缓走向光明；柔和侧逆光，中心对称构图留白，稳定器级平滑拉远。</pre></div>
+      <div class="prompt-box"><div class="ph"><span>English Prompt</span><button class="copy">复制</button></div>
+        <pre>Chinese mythology style, cinnabar red and gilded gold, misty celadon, cinematic wide; grand vista of Mount Ling, divine light piercing clouds, glowing golden sutras floating, silhouettes of pilgrims walking toward the light; soft side backlight, centered symmetrical composition with negative space, gimbal-smooth pull-back.</pre></div>
+      <div class="trans"><b>转场：</b>淡出黑场（收尾定格）</div>
+    </div>
+  </article>
+</section>
+
+<!-- ③ 配音 -->
+<section id="voice">
+  <div class="sec-head"><span class="sec-num">STEP 03</span><h2>旁白配音文案</h2><span class="en">Voiceover</span></div>
+  <p class="lead">建议音色：沉稳男声（zh-CN-YunyangNeural），语速 +0%，句间停顿 0.4 秒。下表可直接导入剪映「文本朗读」或 edge-tts 批量生成。</p>
+  <table>
+    <tr><th>镜号</th><th>时间</th><th>情感语气</th><th>配音文案</th></tr>
+    <tr><td>01</td><td>0-6s</td><td>深沉、引入</td><td>一盏茶的时间，我们聊聊那本写了四百年的奇书——《西游记》。</td></tr>
+    <tr><td>02</td><td>6-14s</td><td>沉稳、叙事</td><td>东土大唐，唐僧奉旨西行，一路收悟空、降八戒、度沙僧，师徒四人闯过九九八十一难，只为求得真经。</td></tr>
+    <tr><td>03</td><td>14-21s</td><td>激昂、有力量</td><td>孙悟空，是那根打不弯的棍，也是一颗不安分的心。</td></tr>
+    <tr><td>04</td><td>21-28s</td><td>深沉、坚毅</td><td>唐僧，肉眼凡胎，却守着最坚定的方向。一个能上天入地，一个只会念经，偏偏就是这对组合，走完了十万八千里。</td></tr>
+    <tr><td>05</td><td>28-35s</td><td>深沉、哲思</td><td>其实，妖魔不在山里，而在人心。取经路，就是一个人与自己的贪、嗔、痴，一路和解的过程。</td></tr>
+    <tr><td>06</td><td>35-40s</td><td>温暖、升华</td><td>愿你我，都能修得自己的真经。</td></tr>
+  </table>
+  <p class="note">💡 静音播放也能看懂：每镜画面已承载关键信息，字幕由后期叠加，重点句「妖魔不在山里，而在人心」建议加金色描边强调。</p>
+</section>
+
+<!-- ④ 视频合成 -->
+<section id="video">
+  <div class="sec-head"><span class="sec-num">STEP 04</span><h2>视频合成方案</h2><span class="en">Video Compositing</span></div>
+  <ol class="steps">
+    <li><b>素材准备：</b>用 SeeDream / MiniMax 按上方 Prompt 生成 6 张 16:9 关键帧（如做图生视频，每镜生成 4-8 秒片段，运镜词只写「缓慢推近/拉远/横摇」一种）。</li>
+    <li><b>配音生成：</b>edge-tts 批量输出 6 段 MP3，或剪映「文本朗读」逐句生成；统一响度 -14 LUFS，降噪 + 轻混响。</li>
+    <li><b>时间线搭建：</b>按 6 / 8 / 7 / 7 / 7 / 5 秒排列，总计 40 秒；画面对齐旁白起落点，留 0.3 秒呼吸。</li>
+    <li><b>字幕与包装：</b>宋体白色字幕 + 半透明黑底，关键句鎏金描边；角标「西游·修心」印章；片尾 2 秒定格标题卡。</li>
+    <li><b>配乐与音效：</b>古琴/埙铺底，音量 -22 dB；金箍棒镜头加「铮」金属声，灵山镜头加钟磬声。</li>
+    <li><b>导出：</b>1080P / 25fps / H.264，码率 8-12 Mbps，音频 AAC 320kbps；竖版另裁 9:16 并重排字幕区。</li>
+  </ol>
+  <p class="note">自动化路线：运行 <span class="file-tag">make_video.py</span> 可一键生成占位图 + 配音 + 转场合成 MP4，再用剪映做精修。工具链：SeeDream/MiniMax（图）→ edge-tts（音）→ moviepy（合成）→ 剪映（精修）。</p>
+</section>
+
+<!-- ⑤ 转场 -->
+<section id="transition">
+  <div class="sec-head"><span class="sec-num">STEP 05</span><h2>转场特效建议</h2><span class="en">Transitions</span></div>
+  <table>
+    <tr><th>衔接</th><th>转场</th><th>时长</th><th>设计意图</th></tr>
+    <tr><td>镜1 → 镜2</td><td>光晕溶解（金光扩散）</td><td>0.6s</td><td>从书页毫光自然「进入」故事世界</td></tr>
+    <tr><td>镜2 → 镜3</td><td>运动匹配快切</td><td>0.2s</td><td>跟拍接特写，节奏骤紧，突出悟空登场</td></tr>
+    <tr><td>镜3 → 镜4</td><td>闪白（金箍棒反光）</td><td>0.3s</td><td>刚猛转沉稳，形成人物对照</td></tr>
+    <tr><td>镜4 → 镜5</td><td>叠化 / 淡入淡出</td><td>0.8s</td><td>从写实转入内心寓意，放慢呼吸</td></tr>
+    <tr><td>镜5 → 镜6</td><td>雾气溶解</td><td>0.7s</td><td>迷雾散去见佛光，完成情绪升华</td></tr>
+    <tr><td>镜6 → 结束</td><td>淡出黑场 + 印章定格</td><td>1.0s</td><td>留白收尾，强化记忆点</td></tr>
+  </table>
+  <p class="note">原则：动接动、静接静；相邻镜头景别不重复；转场只服务于叙事，全片不超过 3 种转场类型，避免花哨。</p>
+</section>
+
+<!-- ⑥ 技能包 -->
+<section id="skill">
+  <div class="sec-head"><span class="sec-num">STEP 06</span><h2>自动化技能包（Skill）</h2><span class="en">Skill Package</span></div>
+  <p class="lead">将本次流程封装为可复用 Skill：输入任意名著，即可自动产出「标题 → 剧本 → 分镜 → 提示词 → 配音 → 视频草稿」的全套物料。</p>
+  <div class="tree">xiyouji-video/<br>
+├── SKILL.md　　　　　　　<span style="color:#8fa889"># 触发词、工作流、输出规范</span><br>
+├── scripts/<br>
+│　└── make_video.py　　　 <span style="color:#8fa889"># 占位图 + TTS + 合成</span><br>
+└── references/<br>
+　　├── storyboard-template.md　<span style="color:#8fa889"># 分镜表模板与风格锚</span><br>
+　　└── prompt-library.md　　<span style="color:#8fa889"># 中英文 Prompt 公式库</span></div>
+  <pre class="code"><span class="c"># SKILL.md（核心节选）</span>
+<span class="k">name</span>: xiyouji-video
+<span class="k">description</span>: 名著介绍类 40 秒讲解视频全流程生成。
+  当用户要求「名著讲解视频 / 分镜脚本 / AI配图提示词 /
+  配音文案 / 剪映草稿」时触发。
+
+<span class="k">工作流</span>:
+  1. 提炼名著核心 → 生成 3 个候选标题（钩子/悬念/共情）
+  2. 按 6 段式写剧本：开场·剧情·人物·寓意·升华
+  3. 定风格锚（配色+光线+镜头感+质感+运动语言）
+  4. 拆 6 镜：景别/运镜/旁白/中英Prompt/转场
+  5. 调 scripts/make_video.py 生成素材与草稿
+  6. 输出素材清单 + 剪映操作指南
+
+<span class="k">约束</span>: 每镜一种运镜；相邻景别必变；首镜钩子在 2 秒内；
+  所有 Prompt 携带同一风格锚；总时长严格等于 40 秒。</pre>
+  <p class="note">📦 本作业附带的完整技能包目录已随项目一并交付，可直接复制到 <span class="file-tag">~/.codebuddy/skills/</span> 复用。</p>
+</section>
+
+<!-- ⑦ 剪映脚本 -->
+<section id="code">
+  <div class="sec-head"><span class="sec-num">STEP 07</span><h2>剪映自动化脚本与操作指南</h2><span class="en">Automation</span></div>
+  <p class="lead">提供两条路线：① <b>Python 自动合成</b>（下方脚本，一键出 MP4）；② <b>剪映半自动</b>（按清单批量导入，人工精修）。</p>
+
+  <h3 style="color:var(--cinnabar-d);margin:18px 0 8px">路线 A · Python 一键合成（make_video.py 核心逻辑）</h3>
+  <pre class="code"><span class="c"># 依赖：pip install moviepy==1.0.3 edge-tts pillow</span>
+SCENES = [  <span class="c"># 镜号 / 时长 / 旁白 / 中英Prompt / 转场</span>
+    {<span class="k">"id"</span>:1, <span class="k">"dur"</span>:6, <span class="k">"narration"</span>:"一盏茶的时间……",
+     <span class="k">"cn_prompt"</span>:"中国神话风，朱砂红与鎏金……",
+     <span class="k">"en_prompt"</span>:"Chinese mythology style, ...", <span class="k">"transition"</span>:"光晕溶解"},
+    <span class="c"># ... 共 6 镜，完整数据见 make_video.py</span>
+]
+
+<span class="k">async def</span> tts_all():                       <span class="c"># ① 批量配音</span>
+    <span class="k">import</span> edge_tts
+    <span class="k">for</span> s <span class="k">in</span> SCENES:
+        await edge_tts.Communicate(
+            s[<span class="k">"narration"</span>], <span class="k">"zh-CN-YunyangNeural"</span>
+        ).save(<span class="k">f</span><span class="s">"assets/voice_{s['id']}.mp3"</span>)
+
+<span class="k">def</span> build_video():                          <span class="c"># ② 图文+配音+转场合成</span>
+    <span class="k">from</span> moviepy.editor <span class="k">import</span> ImageClip, AudioFileClip, concatenate_videoclips
+    clips = []
+    <span class="k">for</span> s <span class="k">in</span> SCENES:
+        v = ImageClip(<span class="k">f</span><span class="s">"assets/scene_{s['id']}.png"</span>).set_duration(s[<span class="k">"dur"</span>])
+        v = v.resize(<span class="k">lambda</span> t: 1 + .06*t/s[<span class="k">"dur"</span>])   <span class="c"># Ken Burns 缓慢推近</span>
+        v = v.set_audio(AudioFileClip(<span class="k">f</span><span class="s">"assets/voice_{s['id']}.mp3"</span>))
+        <span class="k">if</span> s[<span class="k">"id"</span>] &gt; 1: v = v.crossfadein(.6)          <span class="c"># 转场</span>
+        clips.append(v)
+    concatenate_videoclips(clips, method=<span class="k">"compose"</span>)\
+        .write_videofile(<span class="k">"output/xiyouji_final.mp4"</span>, fps=24)
+
+<span class="c"># 运行：python make_video.py → output/xiyouji_final.mp4 + 素材清单.txt</span></pre>
+
+  <h3 style="color:var(--cinnabar-d);margin:24px 0 8px">路线 B · 剪映手动批量操作指南</h3>
+  <ol class="steps">
+    <li>新建项目，比例 16:9，导入 6 张 AI 配图，按分镜顺序拖入主轨道，时长依次设为 6/8/7/7/7/5 秒。</li>
+    <li>打开「文本 → 文本朗读」，逐镜粘贴配音文案，音色选「知性男声」，生成后拖到对应镜头下方音频轨。</li>
+    <li>「文本 → 新建文本」添加字幕，套用「中国风」样式；选中关键句加金色描边。</li>
+    <li>在相邻镜头间拖拽「叠化」「闪白」「雾化」转场，时长按转场表设置为 0.2-0.8 秒。</li>
+    <li>音频轨添加古琴 BGM（音量 -22 dB），金箍棒处加金属音效，片尾加钟磬声。</li>
+    <li>预览校对口型与字幕同步，导出 1080P / 25fps / 高码率 MP4。</li>
+  </ol>
+  <p class="note">⚠️ 重要提示：AI 生图与视频工具一次只出一个镜头，本方案交付的是「分镜表 + 素材 + 工程」，最终成片需在剪映中按分镜顺序排列、剪辑、配音完成——不承诺一步直接出完整成片。</p>
+</section>
+
+<footer>
+  <div class="seal-sm">西游</div><div>《西游记》：一场跨越千年的修心之旅</div>
+  <div style="margin-top:6px;opacity:.75">AI 视频自动化制作全流程 · 作业展示页 · 单文件 HTML</div>
+</footer>
+
+</div>
+
+<script>
+// 顶部进度条
+window.addEventListener('scroll',function(){
+  var h=document.documentElement;
+  document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+});
+// 复制 Prompt
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var text=btn.closest('.prompt-box').querySelector('pre').innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      var old=btn.innerText;btn.innerText='已复制';
+      setTimeout(function(){btn.innerText=old;},1500);
+    });
+  });
+});
+// 导航高亮
+var links=[].slice.call(document.querySelectorAll('#nav a'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+window.addEventListener('scroll',function(){
+  var y=window.scrollY+120,idx=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i;});
+  links.forEach(function(a,i){a.classList.toggle('active',i===idx);});
+});
+</script>
+</body>
+</html>
